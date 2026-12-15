@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: wiki-epl
+    runtime: image
+    image:
+      url: ghcr.io/requarks/wiki:2
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    envVars:
+      - key: DB_TYPE
+        value: postgres
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: PORT
+        value: "3000"
